@@ -384,7 +384,7 @@
                                 <goal>check</goal>
                             </goals>
                             <configuration>
-                                <configLocation>checkstyle.xml</configLocation>
+                                <configLocation>${maven.multiModuleProjectDirectory}/checkstyle.xml</configLocation>
                             </configuration>
                         </execution>
                         <execution>
@@ -394,7 +394,7 @@
                                 <goal>check</goal>
                             </goals>
                             <configuration>
-                                <configLocation>checkstyle-tests.xml</configLocation>
+                                <configLocation>${maven.multiModuleProjectDirectory}/checkstyle-tests.xml</configLocation>
                                 <sourceDirectories>
                                     <sourceDirectory>${project.build.testSourceDirectory}</sourceDirectory>
                                 </sourceDirectories>
