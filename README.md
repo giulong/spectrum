@@ -50,7 +50,7 @@ Spectrum is an **e2e test automation framework** that leverages **JUnit 6** and 
   [coverage report](https://giulong.github.io/spectrum/#testbook---coverage) and more. All **fully customisable**.
 * [Visual Regression Testing](https://giulong.github.io/spectrum/#visual-regression-testing),
   comparing visual snapshots of the AUT to identify regressions.
-* [Mail/Slack notifications](https://giulong.github.io/spectrum/#event-sourcing---notifications) with reports as attachments.
+* \[DEPRECATED\] [Mail/Slack notifications](https://giulong.github.io/spectrum/#event-sourcing---notifications) with reports as attachments.
 * **No custom API**: it enriches plain Selenium tests transparently.
 * Configurable via a **declarative yaml file**, with
   [defaults](https://github.com/giulong/spectrum/blob/develop/spectrum/src/main/resources/yaml/configuration.default.yaml)
