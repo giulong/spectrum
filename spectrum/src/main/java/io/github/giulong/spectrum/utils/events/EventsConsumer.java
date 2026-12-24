@@ -21,13 +21,11 @@ import lombok.extern.slf4j.Slf4j;
 
 @JsonTypeInfo(use = NAME, include = WRAPPER_OBJECT)
 @JsonSubTypes({
-        @JsonSubTypes.Type(value = SlackConsumer.class, name = "slack"),
         @JsonSubTypes.Type(value = TestBookConsumer.class, name = "testbook"),
         @JsonSubTypes.Type(value = GenericScreenshotConsumer.class, name = "genericScreenshot"),
         @JsonSubTypes.Type(value = ExtentScreenshotConsumer.class, name = "extentScreenshot"),
         @JsonSubTypes.Type(value = ExtentTestEndConsumer.class, name = "extentTestEnd"),
         @JsonSubTypes.Type(value = DriverConsumer.class, name = "driver"),
-        @JsonSubTypes.Type(value = MailConsumer.class, name = "mail"),
         @JsonSubTypes.Type(value = VideoInitConsumer.class, name = "videoInit"),
         @JsonSubTypes.Type(value = VideoDynamicInitConsumer.class, name = "videoDynamicInit"),
         @JsonSubTypes.Type(value = VideoConsumer.class, name = "video"),

@@ -6,7 +6,6 @@ simplify the writing of e2e tests, providing these features:
 * automatic [execution video](#automatic-execution-video-generation) generation
 * automatic [log and html report](#automatically-generated-reports) generation
 * automatic [coverage report](#testbook---coverage) generation by reading a testbook
-* \[DEPRECATED\] automatic [mail/slack notifications](#events-consumers) with reports as attachments
 * reduces flakiness with [auto-waiting](#auto-waiting)
 * fully configurable providing human-readable and [declarative yaml files](#configuration)
 * out-of-the-box defaults to let you run tests with no additional configuration
@@ -1839,9 +1838,6 @@ by replacing them with their
 This means you can already send the html report to someone else, without the need of packing it with
 all the external resources.
 
-> 💡 **Tip**<br/>
-> Check the [Mail Consumer](#mail-consumer) section to see how to send the report as an attachment to an email.
-
 ### Tests order
 
 By default, tests are shown in the html report in the order of execution. You can override this behaviour via the `extent.sort` key,
@@ -2472,13 +2468,7 @@ This is the result of the executed test. Of course, this will be available only 
 ## Context
 
 The JUnit's ExtensionContext is attached to each event. It's not considered when matching events, but it can be useful
-in custom templates to access objects stored in it. For example, the default
-[slack.json template]({{ site.repository_url }}/spectrum/src/main/resources/templates/slack.json){:target="_blank"}
-uses it to print class and test names:
-
-```json
-"text": "*Name*\n*Class*: `${event.context.parent.get().displayName}`\n*Test*: `${event.context.displayName}`"
-```
+in custom templates to access objects stored in it.
 
 ---
 
@@ -2569,8 +2559,7 @@ Spectrum will proceed with inspecting the next consumer.
 
 > ⚠️ **Consumers exceptions**<br/>
 > Each consumer handles events silently, meaning if any exception is thrown during the handling of an event,
-> that will be logged and the execution of the tests will continue without breaking. This is meant to avoid that errors like network issues
-> when sending an email can cause the whole suite to fail.
+> that will be logged and the execution of the tests will continue without breaking.
 
 > 💡 **Tip**<br/>
 > You can configure how many consumers you need. Each consumer can listen to many events.
@@ -2578,10 +2567,10 @@ Spectrum will proceed with inspecting the next consumer.
 Let's now see how to configure few consumers:
 
 > 💡 **Example: reason and primaryId and secondaryId**<br/>
-> We want to send a Slack notification before and after a specific test, and an email just after:
+> We want to log a message before and after a specific test, and another one just after:
 > ```yaml
 > eventsConsumers:
->   - slack:
+>   - log:
 >       events:
 >         - primaryId: Class Name
 >           secondaryId: test name
@@ -2589,7 +2578,7 @@ Let's now see how to configure few consumers:
 >         - primaryId: Class Name
 >           secondaryId: test name
 >           reason: after
->   - mail:
+>   - log:
 >       events:
 >         - primaryId: Class Name
 >           secondaryId: test name
@@ -2597,10 +2586,10 @@ Let's now see how to configure few consumers:
 > ```
 
 > 💡 **Example: result and tags**<br/>
-> We want to send a mail notification if the whole suite fails:
+> We want to log a message if the whole suite fails:
 > ```yaml
 > eventsConsumers:
->   - mail:
+>   - log:
 >       events:
 >         - result: FAILED
 >           tags: [ suite ]
@@ -2609,7 +2598,7 @@ Let's now see how to configure few consumers:
 > 💡 **Example: custom event by primaryId and reason**<br/>
 > ```yaml
 > eventsConsumers:
->   - slack:
+>   - log:
 >       events:
 >         - primaryId: primary.*  # every event which primaryId is starting with "primary" 
 >           reason: custom-event
@@ -2623,202 +2612,6 @@ Let's now see how to configure few consumers:
 > 💡 **Tip**<br/>
 > You may add how many consumers you want, so if you want to use different templates just add different consumers and provide a template for each.
 > Otherwise, if you set many events on the same consumer, they will share the template.
-
-### \[DEPRECATED\] Mail Consumer
-
-You can leverage this consumer to send email notifications.
-Spectrum uses [Simple java Mail](https://www.simplejavamail.org/){:target="_blank"},
-and you can configure it with the file `src/test/resources/simplejavamail.properties`, as specified in
-the [docs](https://www.simplejavamail.org/configuration.html#section-config-properties){:target="_blank"}.
-
-For example, to send an email via GMail, you can use these properties by replacing placeholders with actual values:
-
-```properties
-simplejavamail.transportstrategy=SMTP_TLS
-simplejavamail.smtp.host=smtp.gmail.com
-simplejavamail.smtp.port=587
-simplejavamail.smtp.username=<YOUR GMAIL ADDRESS>
-simplejavamail.smtp.password=<YOUR GMAIL APP PASSWORD>
-simplejavamail.defaults.trustedhosts=smtp.gmail.com
-simplejavamail.defaults.subject=Spectrum Notification
-simplejavamail.defaults.from.address=<YOUR GMAIL ADDRESS>
-simplejavamail.defaults.to.name=<RECIPIENT NAME>
-simplejavamail.defaults.to.address=<RECIPIENT EMAIL ADDRESS>
-```
-
-Actual configurations of any email provider to be used are out of scope. For the provided snippet,
-check [Google's docs](https://support.google.com/accounts/answer/185833?p=InvalidSecondFactor){:target="_blank"} on how to generate an app password.
-
-Check Simple java Mail's docs to see all the [available properties](https://www.simplejavamail.org/configuration.html#section-available-properties){:target="_blank"}.
-
-> ⚠️ **Mail Template**<br/>
-> The default [mail.html template]({{ site.repository_url }}/spectrum/src/main/resources/templates/mail.html){:target="_blank"}
-> can either be used to notify about single tests or the whole suite result,
-> as per the snippet below. You can use both or just the one you prefer.
-> ```yaml
-> eventsConsumers:
->   - mail:
->       events:
->         - reason: after
->           tags: [ test ]
->   - mail:
->       events:
->         - reason: after
->           tags: [ suite ]
-> ```
-
-The default template is pretty basic, as you can see. The first is the test example,
-while the second is the suite result notification:
-
-![Test Mail Notification](assets/images/mail-notification-test.png)
-![Suite Mail Notification](assets/images/mail-notification-suite.png)
-
-If you want to provide a custom template there are two ways:
-
-* provide a template with a custom name under `src/test/resources/templates`:
-
-```yaml
-eventsConsumers:
-  - mail:
-      template: my-template.txt # The extension doesn't really matter.
-      events:
-        - reason: after
-          tags: [ test ]
-```
-
-* simply create the file `src/test/resources/templates/mail.html`. This will override the internal default, so there's no need to explicitly provide the `template` parameter.
-
-> 💡 **Tip**<br/>
-> You may add how many consumers you want, so if you want to use different templates just add different consumers and provide a template for each.
-> Otherwise, if you set many events on the same consumer, they will share the template.
-
-You can also specify a list of attachments, by providing:
-
-* the name they will have in the email
-* the path to the file
-
-For example, it's useful to send the html report and/or testbook when the suite is complete:
-
-```yaml
-eventsConsumers:
-  - mail:
-      events:
-        - reason: after
-          tags: [ suite ]
-      attachments:
-        - name: report
-          file: target/spectrum/reports/report.html
-        - name: testbook
-          file: target/spectrum/testbook/testbook.html
-```
-
-> ⚠️ **Mail Attachments**<br/>
-> Mind that, like in the snippet above, attachments are specified at consumer level.
-> This means for all the events of a specific consumer, all the attachments will be sent.
-> If you need to send different sets of attachments, provide different consumers:
-> ```yaml
-> eventsConsumers:
->   - mail:
->       events:
->         - reason: after
->           tags: [ suite ]
->       attachments:
->         - name: report
->           file: target/spectrum/reports/report.html
->   - mail:
->       events:
->         - reason: after
->           tags: [ class ]
->       attachments:
->         - name: attachment
->           file: path/to/attachment
-> ```
-
-### \[DEPRECATED\] Slack Consumer
-
-A few steps are needed to configure your Slack Workspace to receive notifications from Spectrum:
-
-1. You need to log in and create an app [from here](https://api.slack.com/apps){:target="_blank"} by following these steps:
-    1. click on the **Create New App** button:<br/><br/>
-       ![slack-new-app.png](assets/images/slack-new-app.png)
-    2. choose to create it **from an app manifest**<br/><br/>
-       ![slack-manifest.png](assets/images/slack-manifest.png)
-    3. Select your workspace, delete the default yaml manifest and copy this one:<br/><br/>
-       ```yaml
-       display_information:
-         name: Spectrum
-         description: Notification from Spectrum Selenium Framework
-         background_color: "#2c2d30"
-       features:
-         bot_user:
-           display_name: Spectrum
-           always_online: false
-       oauth_config:
-         scopes:
-           bot:
-             - channels:read
-             - chat:write
-             - incoming-webhook
-       settings:
-         org_deploy_enabled: false
-         socket_mode_enabled: false
-         token_rotation_enabled: false
-       ```
-    4. Click on **Next** and then **Create**<br/><br/>
-2. You should have been redirected to the **Basic Information** page of the newly created app. From there:
-    1. Install the app to Workspace:<br/><br/>
-       ![slack-install-to-workspace.png](assets/images/slack-install-to-workspace.png)
-    2. Choose the channel where you want to receive the notifications and click **Allow**:<br/><br/>
-       ![slack-channel.png](assets/images/slack-channel.png)
-3. Go in the **OAuth & Permissions** page and copy the **Bot User OAuth Token**. You will need this in the `configuration*.yaml` (see last bullet)
-   ![slack-token.png](assets/images/slack-token.png)
-4. In Slack:
-    1. open the channel you chose in the previous steps and invite the Spectrum app by sending this message: `/invite @Spectrum`. You should see this after sending it:<br/><br/>
-       ![slack-add-app.png](assets/images/slack-add-app.png)
-    2. right-click on the channel you chose in the previous steps and select **View channel details**:<br/><br/>
-       ![slack-channel-details.png](assets/images/slack-channel-details.png)
-    3. copy the **Channel ID** from the details overlay:<br/><br/>
-       ![slack-channel-id.png](assets/images/slack-channel-id.png)
-5. Configure the Slack consumer(s) in your `configuration*.yaml` by providing the **token** and the **Channel ID** from the previous steps:
-   ```yaml
-   eventsConsumers:
-     - slack:
-         token: xoxb-***
-         channel: C05***
-         template: slack-suite.json
-         events:
-           - reason: before
-             tags: [ suite ]
-   ```
-6. If everything is configured correctly, with the consumer above you should receive a notification at the very beginning of your test suite.
-
-> ⚠️ **Slack Template**<br/>
-> The default [slack.json template]({{ site.repository_url }}/spectrum/src/main/resources/templates/slack.json){:target="_blank"} is meant to be used to notify about each
-> test result,
-> as per the snippet below. It might not be correctly interpolated if used on other events.
-> ```yaml
-> eventsConsumers:
->   - slack:
->       events:
->         - reason: after
->           tags: [ test ]
-> ```
-> 
-> If you want to provide a custom template there are two ways:
-> * provide a template with a custom name under `src/test/resources/templates`:
->
-> ```yaml
-> eventsConsumers:
->   - slack:
->       template: my-template.txt # The extension doesn't really matter.
->       events:
->         - reason: after
->           tags: [ test ]
-> ```
-> * simply create the file `src/test/resources/templates/slack.json`. This will override the internal default, so there's no need to explicitly provide the path.
-
-> 💡 **Tip**<br/>
-> To test the slack handler works as expected, you can provide a simple `template.txt` with just a "Hello World from Spectrum" in it.
 
 ### Test Steps Consumer
 
@@ -3038,7 +2831,7 @@ txt:
 ```
 
 For the sake of completeness, the output file was manually copied [here](assets/miscellanea/summary.txt){:target="_blank"}.
-It's the same that is logged, but saved to a dedicated file, so that you can send it as an attachment in an email, for example.
+It's the same that is logged, but saved to a dedicated file.
 Or you can provide different templates to log a shorter report and send the full thing to a file, it's up to you!
 
 ### Html Summary Reporter
@@ -3413,7 +3206,7 @@ txt:
 ```
 
 For the sake of completeness, the output file was manually copied [here](assets/miscellanea/testbook.txt){:target="_blank"}.
-It's the same that is logged, but saved to a dedicated file, so that you can send it as an attachment in an email, for example.
+It's the same that is logged, but saved to a dedicated file.
 Or you can provide different templates to log a shorter report and send the full thing to a file, it's up to you!
 
 ### Html TestBook Reporter

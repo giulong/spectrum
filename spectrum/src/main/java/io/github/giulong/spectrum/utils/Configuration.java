@@ -89,7 +89,7 @@ public class Configuration {
     @JsonPropertyDescription("Datafaker configuration. See https://www.datafaker.net/documentation/getting-started/")
     private Faker faker;
 
-    @JsonPropertyDescription("Events consumers, such as those to send email notifications, for example")
+    @JsonPropertyDescription("Events consumers")
     private List<EventsConsumer> eventsConsumers;
 
     public static Configuration getInstance() {

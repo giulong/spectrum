@@ -52,7 +52,6 @@
         <dependency.systemlambda.version>1.2.1</dependency.systemlambda.version>
         <dependency.jackson.version>3.3.1</dependency.jackson.version>
         <dependency.jackson.annotation.version>2.23</dependency.jackson.annotation.version>
-        <dependency.simplejavamail.version>9.3.5</dependency.simplejavamail.version>
         <dependency.jsonschemagenerator.version>5.0.0</dependency.jsonschemagenerator.version>
         <dependency.slf4j.version>2.0.20</dependency.slf4j.version>
         <dependency.selenium.version>4.55.0</dependency.selenium.version>
@@ -63,7 +62,6 @@
         <dependency.logback.version>1.6.10</dependency.logback.version>
         <dependency.freemarker.version>2.3.35</dependency.freemarker.version>
         <dependency.mvel.version>2.6.0.Final</dependency.mvel.version>
-        <dependency.slack.version>1.51.0</dependency.slack.version>
         <dependency.jcodec.version>0.2.5</dependency.jcodec.version>
         <dependency.datafaker.version>3.0.0</dependency.datafaker.version>
 
@@ -267,23 +265,6 @@
                 <groupId>org.mvel</groupId>
                 <artifactId>mvel2</artifactId>
                 <version>${dependency.mvel.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.slack.api</groupId>
-                <artifactId>slack-api-client</artifactId>
-                <version>${dependency.slack.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.simplejavamail</groupId>
-                <artifactId>simple-java-mail</artifactId>
-                <version>${dependency.simplejavamail.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.simplejavamail</groupId>
-                <artifactId>authenticated-socks-module</artifactId>
-                <version>${dependency.simplejavamail.version}</version>
             </dependency>
 
             <dependency>
