@@ -69,7 +69,7 @@ jobs:
         env:
           MAVEN_USERNAME: ${{ secrets.OSSRH_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-        run: ./mvnw deploy -DskipTests -Dmaven.plugin.validation=NONE -Dgpg.passphrase=${{ secrets.OSSRH_GPG_SECRET_KEY_PASSWORD }} -ntp
+        run: ./mvnw deploy -DskipTests -Dmaven.plugin.validation=NONE -Dgpg.passphrase=${{ secrets.OSSRH_GPG_SECRET_KEY_PASSWORD }} -ntp -pl spectrum
 
       - name: Generate new public Json Schema and Sboms
         shell: bash
