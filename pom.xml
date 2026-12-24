@@ -485,12 +485,6 @@
                     </configuration>
                 </plugin>
                 <plugin>
-                    <groupId>com.google.code.maven-replacer-plugin</groupId>
-                    <artifactId>replacer</artifactId>
-                    <version>${plugin.replacer.version}</version>
-                    <inherited>false</inherited>
-                </plugin>
-                <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-jar-plugin</artifactId>
                     <version>${plugin.jar.version}</version>
@@ -574,6 +568,7 @@
             <plugin>
                 <groupId>com.google.code.maven-replacer-plugin</groupId>
                 <artifactId>replacer</artifactId>
+                <version>${plugin.replacer.version}</version>
                 <inherited>false</inherited>
                 <executions>
                     <execution>
