@@ -6,7 +6,7 @@ simplify the writing of e2e tests, providing these features:
 * automatic [execution video](#automatic-execution-video-generation) generation
 * automatic [log and html report](#automatically-generated-reports) generation
 * automatic [coverage report](#testbook---coverage) generation by reading a testbook
-* automatic [mail/slack notifications](#events-consumers) with reports as attachments
+* \[DEPRECATED\] automatic [mail/slack notifications](#events-consumers) with reports as attachments
 * reduces flakiness with [auto-waiting](#auto-waiting)
 * fully configurable providing human-readable and [declarative yaml files](#configuration)
 * out-of-the-box defaults to let you run tests with no additional configuration
@@ -2624,7 +2624,7 @@ Let's now see how to configure few consumers:
 > You may add how many consumers you want, so if you want to use different templates just add different consumers and provide a template for each.
 > Otherwise, if you set many events on the same consumer, they will share the template.
 
-### Mail Consumer
+### \[DEPRECATED\] Mail Consumer
 
 You can leverage this consumer to send email notifications.
 Spectrum uses [Simple java Mail](https://www.simplejavamail.org/){:target="_blank"},
@@ -2734,7 +2734,7 @@ eventsConsumers:
 >           file: path/to/attachment
 > ```
 
-### Slack Consumer
+### \[DEPRECATED\] Slack Consumer
 
 A few steps are needed to configure your Slack Workspace to receive notifications from Spectrum:
 
