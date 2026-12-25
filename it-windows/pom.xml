@@ -109,9 +109,6 @@
                                 </goals>
                                 <configuration>
                                     <reportNameSuffix>ie</reportNameSuffix>
-                                    <includes>
-                                        <include>**/IECheckboxIT.java</include>
-                                    </includes>
                                     <systemPropertyVariables>
                                         <spectrum.driver>ie</spectrum.driver>
                                     </systemPropertyVariables>
