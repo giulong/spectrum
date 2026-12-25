@@ -66,10 +66,10 @@ Then, you need to create a **JUnit 6** test class extending `SpectrumTest`:
 import io.github.giulong.spectrum.SpectrumTest;
 import org.junit.jupiter.api.Test;
 
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     @Test
-    public void dummyTest() {
+    void dummyTest() {
         driver.get(configuration.getApplication().getBaseUrl());
     }
 }
@@ -148,14 +148,14 @@ in your test class will automatically be initialised.
 import io.github.giulong.spectrum.SpectrumTest;
 import org.junit.jupiter.api.Test;
 
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     // page class that extends SpectrumPage. 
     // Simply declare it. Spectrum will inject it
     private MyPage myPage;
 
     @Test
-    public void dummyTest() {
+    void dummyTest() {
 
         // getting direct access to both driver and configuration without declaring
         // nor instantiating them. Spectrum does that for you.
@@ -226,12 +226,12 @@ application:
 ```
 
 ```java
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     private WebAppPage webAppPage;
 
     @Test
-    public void myTest() {
+    void myTest() {
         webAppPage.open();  // will open http://my-app.com/login
     }
 }
@@ -287,12 +287,12 @@ public class WebAppPage extends SpectrumPage<WebAppPage, Void> {
   It returns a boolean which is true if the current url is equal to the AUT's base url combined with the page's endpoint.
 
 ```java
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     private WebAppPage webAppPage;
 
     @Test
-    public void myTest() {
+    void myTest() {
         // assuming:
         //  - base url in configuration.yaml is http://my-app.com
         //  - webAppPage is annotated with @Endpoint("login")
@@ -1269,7 +1269,7 @@ The test is very simple. We're just checking that a domain in the proxy's bypass
 
 @Test
 @DisplayName("should prove that connections towards domains in the proxy bypass list are allowed, while others are not reachable")
-public void proxyShouldAllowOnlyCertainDomains() {
+void proxyShouldAllowOnlyCertainDomains() {
     driver.get("https://the-internet.herokuapp.com");    // OK
     assertThrows(WebDriverException.class, () -> driver.get("https://www.google.com"));  // NOT REACHABLE
 }
@@ -1479,7 +1479,7 @@ test to see real examples of all the `js` methods in action. For completeness, w
 ```java
 
 @Test
-public void testInputFieldActions() {
+void testInputFieldActions() {
     driver.get(configuration.getApplication().getBaseUrl());
     js.click(landingPage.getFormLoginLink());
     loginPage.waitForPageLoading();
@@ -1830,10 +1830,10 @@ You can also add logs to the report programmatically. Check the [SpectrumEntity 
 For example, to add a screenshot with a message at `INFO` level to the `dummyTest`:
 
 ```java
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     @Test
-    public void dummyTest() {
+    void dummyTest() {
         screenshotInfo("Custom message");
     }
 }
@@ -2165,12 +2165,12 @@ root
 and in the web page there's an input field with `type="file"`, you can leverage the `upload` method directly in any of your tests/pages like this:
 
 ```java
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     private WebAppPage webAppPage;
 
     @Test
-    public void myTest() {
+    void myTest() {
         // Let's assume this is the input with type="file"
         WebElement fileUploadInput = webAppPage.getFileUploadInput();
 
@@ -2217,12 +2217,12 @@ root
 Now you can leverage the `checkDownloadedFile(String)` method like this:
 
 ```java
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     private WebAppPage webAppPage;
 
     @Test
-    public void myTest() {
+    void myTest() {
         assertTrue(checkDownloadedFile("downloadedFile.txt"));
     }
 }
@@ -2233,12 +2233,12 @@ In case you need to check a file with a different name, for example if the AUT g
 you can leverage the overloaded `checkDownloadedFile(String, String)` method, which takes the names of both the downloaded file and the one to check:
 
 ```java
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     private WebAppPage webAppPage;
 
     @Test
-    public void myTest() {
+    void myTest() {
         // Parameters order matters:
         //  - the first file will be searched in the downloadsFolder
         //  - the second file will be searched in the filesFolder
@@ -2325,10 +2325,10 @@ import io.github.giulong.spectrum.SpectrumTest;
 import org.junit.jupiter.api.Test;
 import your.package_name.Data;
 
-public class SomeIT extends SpectrumTest<Data> { // <-- Mind the generic here
+class SomeIT extends SpectrumTest<Data> { // <-- Mind the generic here
 
     @Test
-    public void someTestMethod() {
+    void someTestMethod() {
         // We can now use the data object leveraging its getters.
         // No need to declare/instantiate the 'data' field: Spectrum is taking care of injecting it.
         // You can directly use it as it is here.
@@ -2354,7 +2354,7 @@ The `Data` generic must be specified only in classes actually using it. There's 
 > 💡 **Tip**<br/>
 > For the sake of completeness, you can name the `Data` POJO as you prefer.
 > You can name it `MySuperShinyWhatever.java` and have this as generic in you SpectrumTest(s):
-> `public class SomeIT extends SpectrumTest<MySuperShinyWhatever> {`
+> `class SomeIT extends SpectrumTest<MySuperShinyWhatever> {`
 >
 > That said, I don't really see any valid use case for this. Let me know if you see one.
 > Probably, could be useful to have different Data classes to be used in different tests, so to have different and clearer names.
@@ -2435,10 +2435,10 @@ Let's see them in detail:
 Let's see what they mean with an example. Given the following test:
 
 ```java
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     @Test
-    public void dummyTest() {
+    void dummyTest() {
         ...
     }
 }
@@ -2454,11 +2454,11 @@ If the `@DisplayName` is provided for either the class and/or the method, those 
 ```java
 
 @DisplayName("Class display name")
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     @Test
     @DisplayName("Method display name")
-    public void dummyTest() {
+    void dummyTest() {
         ...
     }
 }
@@ -2535,11 +2535,11 @@ Since `eventsDispatcher` is injected in every `SpectrumTest` and `SpectrumPage`,
 ```java
 
 @DisplayName("Class display name")
-public class HelloWorldIT extends SpectrumTest<Void> {
+class HelloWorldIT extends SpectrumTest<Void> {
 
     @Test
     @DisplayName("Method display name")
-    public void dummyTest() {
+    void dummyTest() {
         eventsDispatcher.fire("myCustom primary Id", "my custom reason");
     }
 }

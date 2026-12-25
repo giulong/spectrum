@@ -114,10 +114,10 @@ Starting without the archetype is as simple as following these steps:
    import io.github.giulong.spectrum.SpectrumTest;
    import org.junit.jupiter.api.Test;
    
-   public class HelloWorldIT extends SpectrumTest<Void> {
+   class HelloWorldIT extends SpectrumTest<Void> {
    
        @Test
-       public void dummyTest() {
+       void dummyTest() {
            driver.get(configuration.getApplication().getBaseUrl());
        }
    }
