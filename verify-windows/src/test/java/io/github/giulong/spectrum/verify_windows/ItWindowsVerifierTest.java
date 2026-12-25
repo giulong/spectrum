@@ -25,4 +25,10 @@ public class ItWindowsVerifierTest {
     public void verifyChrome() {
         assertTrue(FAILSAFE_REPORTS_VERIFIER.verifyResultsAre("it-windows", "chrome", COMPLETED, ERRORS, FAILURES, SKIPPED), "CHROME");
     }
+
+    @Test
+    @DisplayName("internet explorer should have run with the correct results")
+    public void verifyIe() {
+        assertTrue(FAILSAFE_REPORTS_VERIFIER.verifyResultsAre("it-windows", "ie", COMPLETED, ERRORS, FAILURES, SKIPPED), "IE");
+    }
 }
