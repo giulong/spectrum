@@ -11,7 +11,7 @@ import io.github.giulong.spectrum.SpectrumTest;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.bidi.browsingcontext.BrowsingContextInfo;
 
-public class BrowsingContextIT extends SpectrumTest<Void> {
+class BrowsingContextIT extends SpectrumTest<Void> {
 
     @Test
     void testGetTreeWithAChild() {

@@ -19,13 +19,13 @@ import org.openqa.selenium.bidi.log.JavascriptLogEntry;
 
 @SuppressWarnings("unused")
 @DisplayName("Js Exception")
-public class JsExceptionIT extends SpectrumTest<Void> {
+class JsExceptionIT extends SpectrumTest<Void> {
 
     private JavascriptErrorPage javascriptErrorPage;
 
     @Test
     @SneakyThrows
-    public void onload() {
+    void onload() {
         final CompletableFuture<JavascriptLogEntry> future = new CompletableFuture<>();
         logInspector.onJavaScriptLog(future::complete);
 

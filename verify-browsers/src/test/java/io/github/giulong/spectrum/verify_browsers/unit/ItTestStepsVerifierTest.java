@@ -17,11 +17,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 @Slf4j
-public class ItTestStepsVerifierTest extends SpectrumTest<Void> {
+class ItTestStepsVerifierTest extends SpectrumTest<Void> {
 
     @Test
     @DisplayName("should check the produced test steps reports")
-    public void testSteps() throws IOException {
+    void testSteps() throws IOException {
         final Path projectRoot = Path.of(System.getProperty("user.dir")).getParent();
         final Path reportsDir = Path.of(String.format("%s/it/target/spectrum/tests-steps/chrome", projectRoot));
 

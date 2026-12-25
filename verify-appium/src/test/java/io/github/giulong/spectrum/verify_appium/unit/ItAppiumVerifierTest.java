@@ -8,7 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 @DisplayName("It Appium Module Verifier")
-public class ItAppiumVerifierTest {
+class ItAppiumVerifierTest {
 
     private static final FailsafeReportsVerifier FAILSAFE_REPORTS_VERIFIER = FailsafeReportsVerifier.getInstance();
 
@@ -19,7 +19,7 @@ public class ItAppiumVerifierTest {
 
     @Test
     @DisplayName("android should have run with the correct results")
-    public void verifyAndroid() {
+    void verifyAndroid() {
         assertTrue(FAILSAFE_REPORTS_VERIFIER.verifyResultsAre("it-appium", "uiAutomator2", COMPLETED, ERRORS, FAILURES, SKIPPED), "ANDROID");
     }
 }

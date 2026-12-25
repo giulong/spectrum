@@ -11,7 +11,7 @@ import org.junit.jupiter.api.condition.EnabledOnOs;
 
 @DisplayName("It Windows Module Verifier")
 @EnabledOnOs(WINDOWS)
-public class ItWindowsVerifierTest {
+class ItWindowsVerifierTest {
 
     private static final FailsafeReportsVerifier FAILSAFE_REPORTS_VERIFIER = FailsafeReportsVerifier.getInstance();
 
@@ -22,13 +22,13 @@ public class ItWindowsVerifierTest {
 
     @Test
     @DisplayName("chrome should have run with the correct results")
-    public void verifyChrome() {
+    void verifyChrome() {
         assertTrue(FAILSAFE_REPORTS_VERIFIER.verifyResultsAre("it-windows", "chrome", COMPLETED, ERRORS, FAILURES, SKIPPED), "CHROME");
     }
 
     @Test
     @DisplayName("internet explorer should have run with the correct results")
-    public void verifyIe() {
+    void verifyIe() {
         assertTrue(FAILSAFE_REPORTS_VERIFIER.verifyResultsAre("it-windows", "ie", COMPLETED, ERRORS, FAILURES, SKIPPED), "IE");
     }
 }

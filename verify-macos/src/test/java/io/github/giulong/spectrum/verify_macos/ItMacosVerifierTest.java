@@ -11,7 +11,7 @@ import org.junit.jupiter.api.condition.EnabledOnOs;
 
 @DisplayName("It macOS Module Verifier")
 @EnabledOnOs(MAC)
-public class ItMacosVerifierTest {
+class ItMacosVerifierTest {
 
     private static final FailsafeReportsVerifier FAILSAFE_REPORTS_VERIFIER = FailsafeReportsVerifier.getInstance();
 
@@ -22,7 +22,7 @@ public class ItMacosVerifierTest {
 
     @Test
     @DisplayName("safari should have run with the correct results")
-    public void verifySafari() {
+    void verifySafari() {
         assertTrue(FAILSAFE_REPORTS_VERIFIER.verifyResultsAre("it-macos", "safari", COMPLETED, ERRORS, FAILURES, SKIPPED), "SAFARI");
     }
 }

@@ -13,7 +13,7 @@ import lombok.SneakyThrows;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.bidi.browsingcontext.NavigationInfo;
 
-public class BrowsingContextInspectorIT extends SpectrumTest<Void> {
+class BrowsingContextInspectorIT extends SpectrumTest<Void> {
 
     @Test
     @SneakyThrows

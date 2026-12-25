@@ -16,14 +16,14 @@ import org.openqa.selenium.bidi.browsingcontext.NavigationResult;
 
 @SuppressWarnings("unused")
 @DisplayName("Checkbox Page")
-public class BiDiCheckboxIT extends SpectrumTest<Void> {
+class BiDiCheckboxIT extends SpectrumTest<Void> {
 
     private LandingPage landingPage;
 
     private CheckboxPage checkboxPage;
 
     @Test
-    public void testWithNoDisplayName() {
+    void testWithNoDisplayName() {
         final BrowsingContext browsingContext = new BrowsingContext(driver, driver.getWindowHandle());
         final NavigationResult info = browsingContext.navigate(configuration.getApplication().getBaseUrl(), COMPLETE);
 

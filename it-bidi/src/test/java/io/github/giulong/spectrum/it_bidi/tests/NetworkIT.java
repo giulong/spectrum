@@ -8,7 +8,7 @@ import io.github.giulong.spectrum.SpectrumTest;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.bidi.network.AddInterceptParameters;
 
-public class NetworkIT extends SpectrumTest<Void> {
+class NetworkIT extends SpectrumTest<Void> {
 
     @Test
     void canRemoveIntercept() {

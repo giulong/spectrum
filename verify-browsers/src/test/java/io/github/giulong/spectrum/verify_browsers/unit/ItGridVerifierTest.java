@@ -8,7 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 @DisplayName("It Grid Module Verifier")
-public class ItGridVerifierTest {
+class ItGridVerifierTest {
 
     private static final FailsafeReportsVerifier FAILSAFE_REPORTS_VERIFIER = FailsafeReportsVerifier.getInstance();
 
@@ -19,19 +19,19 @@ public class ItGridVerifierTest {
 
     @Test
     @DisplayName("chrome should have run with the correct results")
-    public void verifyChrome() {
+    void verifyChrome() {
         assertTrue(FAILSAFE_REPORTS_VERIFIER.verifyResultsAre("it-grid", "chrome", COMPLETED, ERRORS, FAILURES, SKIPPED), "CHROME");
     }
 
     @Test
     @DisplayName("firefox should have run with the correct results")
-    public void verifyFirefox() {
+    void verifyFirefox() {
         assertTrue(FAILSAFE_REPORTS_VERIFIER.verifyResultsAre("it-grid", "firefox", COMPLETED, ERRORS, FAILURES, SKIPPED), "FIREFOX");
     }
 
     @Test
     @DisplayName("edge should have run with the correct results")
-    public void verifyEdge() {
+    void verifyEdge() {
         assertTrue(FAILSAFE_REPORTS_VERIFIER.verifyResultsAre("it-grid", "edge", COMPLETED, ERRORS, FAILURES, SKIPPED), "EDGE");
     }
 }
