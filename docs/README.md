@@ -100,6 +100,7 @@ Now you can run the test, and the generated report will automatically open in yo
 > * `-Dspectrum.driver=chrome`
 > * `-Dspectrum.driver=firefox`
 > * `-Dspectrum.driver=edge`
+> * `-Dspectrum.driver=ie`
 > * `-Dspectrum.driver=safari`
 > * `-Dspectrum.driver=uiAutomator2`
 > * `-Dspectrum.driver=espresso`
@@ -481,12 +482,13 @@ or overriding it at runtime by providing the `spectrum.environment` property: `-
 These are the drivers currently supported, each must be used with a compatible environment:
 
 | Driver                                  | Local | Grid | Appium |
-|-----------------------------------------|:-----:|:----:|:------:|
+|-------------------------------------------------------------------|:-----:|:----:|:------:|
 | [chrome](#chrome)                       |   ✅   |  ✅   |        |
 | [chromium based](#chromium-based)       |   ✅   |  ✅   |        |
 | [firefox](#firefox)                     |   ✅   |  ✅   |        |
 | [geckodriver based](#geckodriver-based) |   ✅   |  ✅   |        |
 | [edge](#edge)                           |   ✅   |  ✅   |        |
+| [internet explorer](#internet-explorer)                           |   ✅   |  ✅   |        |
 | [safari](#safari)                       |   ✅   |  ✅   |        |
 | [uiAutomator2](#uiautomator2)           |       |      |   ✅    |
 | [espresso](#espresso)                   |       |      |   ✅    |
@@ -967,8 +969,7 @@ drivers:
 
 ### Edge
 
-See [https://www.selenium.dev/documentation/webdriver/browsers/edge/](https://www.selenium.dev/documentation/webdriver/browsers/edge/){:
-target="_blank"}
+See [https://www.selenium.dev/documentation/webdriver/browsers/edge/](https://www.selenium.dev/documentation/webdriver/browsers/edge/){:target="_blank"}
 
 | Parameter    | Type                                                                                                 | Description           |
 |--------------|------------------------------------------------------------------------------------------------------|-----------------------|
@@ -992,6 +993,34 @@ drivers:
       silent: false
       verbose: false
       allowedListIps: ''
+```
+
+### Internet Explorer
+
+> ⚠️ **IE compatibility Mode**<br/>
+> As stated in the [Selenium Docs](https://www.selenium.dev/documentation/webdriver/browsers/internet_explorer/){:target="_blank"},
+> this is actually Edge in IE compatibility mode:
+> > As of June 2022, Selenium officially no longer supports standalone Internet Explorer.
+> > The Internet Explorer driver still supports running Microsoft Edge in “IE Compatibility Mode.”
+
+See [https://www.selenium.dev/documentation/webdriver/browsers/internet_explorer/](https://www.selenium.dev/documentation/webdriver/browsers/internet_explorer/){:target="_blank"}
+
+| Parameter    | Type                                                                                                 | Description           |
+|--------------|-------------------------------------------------------------------------------------------------------------------|-----------------------|
+| args         | List\<String\>                                                                                       | IE's args           |
+| capabilities | Map\<String, Object\>                                                                                | IE's capabilities   |
+| service      | [Service](https://www.selenium.dev/documentation/webdriver/browsers/internet_explorer/#service){:target="_blank"} | IE's driver service |
+
+```yaml
+drivers:
+  ie:
+    args: [ ]
+    capabilities: { }
+    service:
+      logLevel: FATAL
+      silent: false
+      host: null
+      extractPath: null
 ```
 
 ### Safari
