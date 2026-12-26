@@ -233,6 +233,11 @@
                 <artifactId>java-client</artifactId>
                 <version>${dependency.appium.version}</version>
             </dependency>
+            <dependency>
+                <groupId>io.appium</groupId>
+                <artifactId>java-client-selenium-bridge</artifactId>
+                <version>${dependency.appium.version}</version>
+            </dependency>
 
             <dependency>
                 <groupId>com.aventstack</groupId>

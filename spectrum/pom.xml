@@ -101,6 +101,10 @@
             <groupId>io.appium</groupId>
             <artifactId>java-client</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.appium</groupId>
+            <artifactId>java-client-selenium-bridge</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>com.aventstack</groupId>
