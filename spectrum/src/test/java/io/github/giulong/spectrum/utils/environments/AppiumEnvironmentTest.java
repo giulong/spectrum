@@ -1,18 +1,26 @@
 package io.github.giulong.spectrum.utils.environments;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 import static org.slf4j.event.Level.INFO;
 
 import java.io.IOException;
-import java.net.*;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.URL;
 import java.util.Map;
 
-import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.remote.AppiumRemoteWebDriver;
+import io.appium.java_client.selenium.BridgedRemoteWebDriver;
+import io.appium.java_client.selenium.SeleniumBridge;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import io.github.giulong.spectrum.MockFinal;
 import io.github.giulong.spectrum.drivers.Appium;
+import io.github.giulong.spectrum.drivers.Appium.AppiumServiceBuilderAdapter;
 import io.github.giulong.spectrum.internals.AppiumLog;
 import io.github.giulong.spectrum.utils.Configuration;
 import io.github.giulong.spectrum.utils.Reflections;
@@ -70,13 +78,19 @@ class AppiumEnvironmentTest {
     private AppiumServiceBuilder builder;
 
     @Mock
+    private AppiumServiceBuilderAdapter appiumServiceBuilderAdapter;
+
+    @Mock
     private URL url;
 
     @Mock
     private Map<String, Object> capabilities;
 
     @Mock
-    private AppiumDriver appiumDriver;
+    private AppiumRemoteWebDriver appiumRemoteWebDriver;
+
+    @Mock
+    private BridgedRemoteWebDriver bridgedRemoteWebDriver;
 
     @Captor
     private ArgumentCaptor<DesiredCapabilities> desiredCapabilitiesArgumentCaptor;
@@ -121,7 +135,8 @@ class AppiumEnvironmentTest {
 
         when(configuration.getRuntime()).thenReturn(runtime);
         doReturn(driver).when(runtime).getDriver();
-        doReturn(builder).when(driver).getDriverServiceBuilder();
+        doReturn(appiumServiceBuilderAdapter).when(driver).getDriverServiceBuilder();
+        when(appiumServiceBuilderAdapter.getAppiumServiceBuilder()).thenReturn(builder);
         when(builder.withCapabilities(desiredCapabilitiesArgumentCaptor.capture())).thenReturn(builder);
         when(AppiumDriverLocalService.buildService(builder)).thenReturn(driverService);
 
@@ -172,7 +187,8 @@ class AppiumEnvironmentTest {
 
         when(configuration.getRuntime()).thenReturn(runtime);
         doReturn(driver).when(runtime).getDriver();
-        doReturn(builder).when(driver).getDriverServiceBuilder();
+        doReturn(appiumServiceBuilderAdapter).when(driver).getDriverServiceBuilder();
+        when(appiumServiceBuilderAdapter.getAppiumServiceBuilder()).thenReturn(builder);
         when(builder.withCapabilities(desiredCapabilitiesArgumentCaptor.capture())).thenReturn(builder);
         when(AppiumDriverLocalService.buildService(builder)).thenReturn(driverService);
 
@@ -238,15 +254,18 @@ class AppiumEnvironmentTest {
     @Test
     @DisplayName("setupFor should delegate the webDriver construction to the actual subclass, calling the super setFileDetectorFor")
     void setupFor() {
-        when(configuration.getEnvironments()).thenReturn(environments);
-        when(environments.getAppium()).thenReturn(appium);
-        when(appium.isLocalFileDetector()).thenReturn(true);
-        when(appium.getUrl()).thenReturn(url);
+        try (MockedStatic<SeleniumBridge> ignored = mockStatic()) {
+            when(configuration.getEnvironments()).thenReturn(environments);
+            when(environments.getAppium()).thenReturn(appium);
+            when(appium.isLocalFileDetector()).thenReturn(true);
+            when(appium.getUrl()).thenReturn(url);
 
-        doReturn(appiumDriver).when(driver).buildDriverFor(url);
+            doReturn(appiumRemoteWebDriver).when(driver).buildDriverFor(url);
+            when(SeleniumBridge.asRemoteWebDriver(appiumRemoteWebDriver)).thenReturn(bridgedRemoteWebDriver);
 
-        assertEquals(appiumDriver, appiumEnvironment.setupFor(driver));
-        verify(appiumDriver).setFileDetector(any(LocalFileDetector.class));
+            assertEquals(bridgedRemoteWebDriver, appiumEnvironment.setupFor(driver));
+            verify(bridgedRemoteWebDriver).setFileDetector(any(LocalFileDetector.class));
+        }
     }
 
     @Test

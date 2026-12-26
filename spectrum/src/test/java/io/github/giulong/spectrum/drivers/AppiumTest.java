@@ -11,13 +11,12 @@ import java.util.Map;
 
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import io.github.giulong.spectrum.MockFinal;
+import io.github.giulong.spectrum.drivers.Appium.AppiumServiceBuilderAdapter;
 import io.github.giulong.spectrum.utils.Configuration;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.MockedConstruction;
+import org.mockito.*;
 
 class AppiumTest {
 
@@ -56,16 +55,22 @@ class AppiumTest {
         when(service.getPort()).thenReturn(port);
         when(service.getTimeout()).thenReturn(timeout);
 
-        MockedConstruction<AppiumServiceBuilder> appiumServiceBuilderMockedConstruction = mockConstruction((mock, context) -> {
+        final MockedConstruction<AppiumServiceBuilder> appiumServiceBuilderMockedConstruction = mockConstruction((mock, context) -> {
             when(mock.withIPAddress(ipAddress)).thenReturn(mock);
             when(mock.usingPort(port)).thenReturn(mock);
             when(mock.withTimeout(timeout)).thenReturn(mock);
         });
 
-        final AppiumServiceBuilder actual = (AppiumServiceBuilder) appium.getDriverServiceBuilder();
-        assertEquals(appiumServiceBuilderMockedConstruction.constructed().getFirst(), actual);
+        final MockedConstruction<AppiumServiceBuilderAdapter> appiumServiceBuilderAdapterMockedConstruction = mockConstruction((mock, context) -> {
+            assertEquals(1, context.arguments().size());
+            assertEquals(appiumServiceBuilderMockedConstruction.constructed().getFirst(), context.arguments().getFirst());
+        });
+
+        final AppiumServiceBuilderAdapter actualAdapter = (AppiumServiceBuilderAdapter) appium.getDriverServiceBuilder();
+        assertEquals(appiumServiceBuilderAdapterMockedConstruction.constructed().getFirst(), actualAdapter);
 
         appiumServiceBuilderMockedConstruction.close();
+        appiumServiceBuilderAdapterMockedConstruction.close();
     }
 
     @Test
