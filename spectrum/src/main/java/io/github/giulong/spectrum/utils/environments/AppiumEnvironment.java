@@ -89,13 +89,7 @@ public class AppiumEnvironment extends GridEnvironment {
 
     @Override
     public void shutdown() {
-        if (external) {
-            log.debug("Appium not managed by Spectrum. Avoid closing it");
-            return;
-        }
-
-        log.debug("Closing the Appium driver service");
-        driverService.close();
+        log.debug("Nothing to shutdown in Appium environment");
     }
 
     boolean isRunningAt(final String ipAddress, final int port) {

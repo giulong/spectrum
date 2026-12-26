@@ -269,20 +269,9 @@ class AppiumEnvironmentTest {
     }
 
     @Test
-    @DisplayName("shutdown should just close the driverService")
+    @DisplayName("shutdown should do nothing")
     void shutdown() {
         appiumEnvironment.shutdown();
-
-        verify(driverService).close();
-    }
-
-    @Test
-    @DisplayName("shutdown should do nothing if Appium is an external service")
-    void shutdownFalse() {
-        Reflections.setField("external", appiumEnvironment, true);
-
-        appiumEnvironment.shutdown();
-
         verifyNoInteractions(driverService);
     }
 
