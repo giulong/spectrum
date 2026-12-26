@@ -15,7 +15,7 @@
     <dir value="$PROJECT_DIR$/it-appium/src/test/java" />
     <method v="2">
       <option name="Make" enabled="true" />
-      <option name="Maven.BeforeRunTask" enabled="true" file="$PROJECT_DIR$/pom.xml" goal="install -DskipTests -DskipSign -ntp -P framework-onl" />
+      <option name="Maven.BeforeRunTask" enabled="true" file="$PROJECT_DIR$/pom.xml" goal="install -DskipTests -DskipSign -Dmaven.plugin.validation=BRIEF -ntp -P framework-only" />
     </method>
   </configuration>
 </component>
