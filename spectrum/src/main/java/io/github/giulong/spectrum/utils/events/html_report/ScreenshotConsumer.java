@@ -12,11 +12,8 @@ import io.github.giulong.spectrum.pojos.events.Event;
 import io.github.giulong.spectrum.utils.*;
 import io.github.giulong.spectrum.utils.events.EventsConsumer;
 
-import lombok.extern.slf4j.Slf4j;
-
 import org.junit.jupiter.api.extension.ExtensionContext;
 
-@Slf4j
 public abstract class ScreenshotConsumer extends EventsConsumer {
 
     protected final FileUtils fileUtils = FileUtils.getInstance();
